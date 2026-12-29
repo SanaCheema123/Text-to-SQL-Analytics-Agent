@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ask your database</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="mark" aria-hidden="true"></span><h1>Ask your database</h1></div>
+  <div class="status"><span id="dbchip" class="pill"></span><span id="aichip" class="pill"></span></div>
+</header>
+<nav class="tabs" role="tablist">
+  <button role="tab" data-tab="ask" aria-selected="true">Ask</button>
+  <button role="tab" data-tab="data">Data</button>
+  <button role="tab" data-tab="settings">Settings</button>
+</nav>
+<main>
+  <section id="tab-ask" class="tab">
+    <div class="askwrap">
+      <form id="askform" class="askbox">
+        <label for="q" class="sr">Your question</label>
+        <input id="q" name="q" dir="auto" autocomplete="off" placeholder="Ask in English or Urdu, for example: Which product lost the most margin last quarter?">
+        <button class="primary" type="submit" id="askbtn">Ask</button>
+      </form>
+      <div id="examples" class="examples"></div>
+    </div>
+    <div class="layout">
+      <aside class="history"><h2>Recent questions</h2><ol id="history"></ol></aside>
+      <article id="answer" class="answer"><div class="empty">
+        <p class="big">Ask a business question in plain words.</p>
+        <p>The agent writes the SQL, checks that it only reads data, runs it, and gives you a chart and a short answer. You can always see and edit the SQL.</p>
+      </div></article>
+    </div>
+  </section>
+  <section id="tab-data" class="tab" hidden>
+    <div class="cols">
+      <div>
+        <h2>Databases</h2>
+        <div id="dblist" class="dblist"></div>
+        <form id="uploadform" class="panel">
+          <h3>Add your own data</h3>
+          <p class="hint">Upload a SQLite file (.db, .sqlite), or one or more CSV files. Each CSV becomes a table. Your own data needs the AI writer (a free key under Settings), because the built in planner only knows the sample company.</p>
+          <input type="file" name="files" multiple accept=".db,.sqlite,.sqlite3,.csv">
+          <label>Name for CSV data<input name="name" placeholder="for example: shop_sales"></label>
+          <button class="primary" type="submit">Upload and use</button><span class="msg" role="status"></span>
+        </form>
+      </div>
+      <div><h2>Tables and columns</h2><div id="schema"></div></div>
+    </div>
+  </section>
+  <section id="tab-settings" class="tab" hidden>
+    <h2>AI writer</h2>
+    <form id="settingsform" class="panel narrow">
+      <p class="hint">With a free key the agent can answer any question about any database. Without one, the built in planner answers common questions about the sample company. Keys stay in this computer's .env file.</p>
+      <label>Groq key <span id="groqstate" class="hint"></span><input name="groq_key" type="password" autocomplete="off" placeholder="paste a key from console.groq.com/keys"></label>
+      <button type="button" class="ghost" data-test="groq">Test Groq</button>
+      <label>Gemini key <span id="geministate" class="hint"></span><input name="gemini_key" type="password" autocomplete="off" placeholder="paste a key from aistudio.google.com/apikey"></label>
+      <button type="button" class="ghost" data-test="gemini">Test Gemini</button>
+      <div class="row"><button class="primary" type="submit">Save keys</button><button class="ghost" type="button" id="removekeys">Remove keys</button></div>
+      <span class="msg" role="status"></span>
+    </form>
+  </section>
+</main>
+<div id="tip" class="tip" hidden></div>
+<script src="/static/app.js"></script>
+</body>
+</html>
