@@ -1,5 +1,9 @@
 # Ask Your Database
 
+
+https://github.com/user-attachments/assets/6e76439d-d1ff-4fbb-8c50-cce3bcbbafde
+
+
 A text to SQL analytics agent. Managers ask questions in plain English, Urdu or Roman Urdu, such as
 "Which product lost the most margin last quarter?". The agent writes the SQL, checks it, runs it read only,
 and answers with a chart and a short explanation. The SQL is always visible and can be edited and run again.
